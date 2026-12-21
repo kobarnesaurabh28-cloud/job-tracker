@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pipeline · Job Application Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login / Register -->
+  <main id="auth" class="auth hidden">
+    <section class="auth-art">
+      <h1>Every application,<br />one pipeline.</h1>
+      <p>Track where each job stands, when to follow up, and how your search is going.</p>
+      <div class="stage-demo" aria-hidden="true">
+        <span class="chip s-wishlist">Wishlist</span>
+        <span class="chip s-applied">Applied</span>
+        <span class="chip s-interview">Interview</span>
+        <span class="chip s-offer">Offer</span>
+      </div>
+    </section>
+    <section class="auth-form">
+      <form id="authForm" novalidate>
+        <h2 id="authTitle">Log in</h2>
+        <label id="nameRow" class="hidden">Full name
+          <input name="name" type="text" autocomplete="name" />
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <p id="authError" class="form-error" role="alert"></p>
+        <button class="btn primary wide" id="authSubmit" type="submit">Log in</button>
+        <p class="switch">
+          <span id="authSwitchText">New here?</span>
+          <button type="button" class="link" id="authSwitch">Create an account</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main app -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">Pipeline</div>
+      <nav>
+        <button class="nav-btn active" data-view="board">Board</button>
+        <button class="nav-btn" data-view="list">List</button>
+        <button class="nav-btn" data-view="dashboard">Dashboard</button>
+      </nav>
+      <div class="user">
+        <span id="userName"></span>
+        <button class="link" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="toolbar" id="toolbar">
+        <input id="search" type="search" placeholder="Search company or role" aria-label="Search company or role" />
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+        </select>
+        <select id="sortBy" aria-label="Sort applications">
+          <option value="-updatedAt">Recently updated</option>
+          <option value="-appliedDate">Newest applied</option>
+          <option value="appliedDate">Oldest applied</option>
+          <option value="company">Company A–Z</option>
+          <option value="followUpDate">Follow-up date</option>
+        </select>
+        <button class="btn primary" id="addBtn">Add application</button>
+      </header>
+      <div id="view"></div>
+    </section>
+  </div>
+
+  <!-- Add / edit dialog -->
+  <dialog id="modal">
+    <form id="appForm" novalidate>
+      <h2 id="modalTitle">Add application</h2>
+      <div class="grid">
+        <label>Company *<input name="company" required /></label>
+        <label>Role *<input name="role" required /></label>
+        <label>Status<select name="status"></select></label>
+        <label>Location<input name="location" placeholder="City or Remote" /></label>
+        <label>Applied on<input name="appliedDate" type="date" /></label>
+        <label>Follow up on<input name="followUpDate" type="date" /></label>
+        <label>Source<input name="source" placeholder="LinkedIn, referral, careers page" /></label>
+        <label>Salary<input name="salary" placeholder="e.g. 6 LPA" /></label>
+        <label class="full">Job link<input name="jobUrl" type="url" placeholder="https://" /></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Contacts, interview rounds, things to prepare"></textarea></label>
+      </div>
+      <div id="history" class="history hidden"></div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
